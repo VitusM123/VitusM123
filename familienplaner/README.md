@@ -6,6 +6,7 @@ Familienkalender für Raspberry Pi mit Touch-Display (10–12") oder E-Ink-Anzei
 - Synchronisation mit **Google Kalender** und **Apple/iCloud-Kalender**
 - Wählbare Farbschemata (Themes)
 - Suche nach Freizeitaktivitäten im Umkreis (Tag der offenen Tür, Messen, Ausstellungen …) mit Übernahme in den Kalender
+- Reiter „Apps“: Aktivitäten und Verkehr (Fahrzeit und aktuelle Staulage gespeicherter Strecken, [Einrichtung](docs/TRAFFIC_SETUP.md))
 
 > **Status:** Grundgerüst, Backend, Kalenderansichten, Google-/iCloud-Sync und Aktivitätensuche sind
 > umgesetzt. Pi-Installation und E-Ink folgen. Siehe [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md), Kap. 13.
@@ -19,7 +20,7 @@ Familienkalender für Raspberry Pi mit Touch-Display (10–12") oder E-Ink-Anzei
 | `config/` | Beispielkonfiguration |
 | `deploy/` | systemd-Units, Kiosk-Setup, Install-Skript für den Raspberry Pi |
 | `docs/` | Architektur, [Google-Einrichtung](docs/GOOGLE_SETUP.md), [iCloud-Einrichtung](docs/ICLOUD_SETUP.md),
-[Veranstaltungsquellen](docs/ACTIVITIES_SETUP.md) |
+[Veranstaltungsquellen](docs/ACTIVITIES_SETUP.md), [Verkehr](docs/TRAFFIC_SETUP.md) |
 
 ## Schnellstart (Linux, WSL unter Windows, Raspberry Pi)
 

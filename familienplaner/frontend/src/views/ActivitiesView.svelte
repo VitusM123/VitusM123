@@ -1,5 +1,7 @@
 <script lang="ts">
   import { untrack } from 'svelte';
+  import AddressInput from '../components/AddressInput.svelte';
+  import AppBack from '../components/AppBack.svelte';
   import Modal from '../components/Modal.svelte';
   import { CATEGORIES, categoryInfo, RANGE_LABELS, rangeFor, type RangePreset } from '../lib/activities';
   import { api, ApiError } from '../lib/api';
@@ -135,9 +137,10 @@
 
 <div class="activities">
   <aside class="filters">
+    <AppBack title="Aktivitäten" />
     <form onsubmit={(e) => { e.preventDefault(); void search(true); }}>
       <label class="lbl" for="place">Ort</label>
-      <input id="place" type="text" bind:value={place} maxlength="200"
+      <AddressInput id="place" bind:value={place} onpick={() => void search(true)}
         placeholder={hasHome ? `Wohnort (${app.settings?.home.address || 'gespeichert'})` : 'Ort oder Adresse'} />
 
       <span class="lbl">Umkreis</span>

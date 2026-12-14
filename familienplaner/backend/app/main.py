@@ -9,7 +9,7 @@ from fastapi.staticfiles import StaticFiles
 from sqlmodel import Session
 
 from app import __version__
-from app.api import accounts, activities, auth, calendar, display, members, settings, system
+from app.api import accounts, activities, auth, calendar, display, geo, members, settings, system, traffic
 from app.config import Settings, load_settings
 from app.core.db import init_db
 from app.core.events import EventBus
@@ -23,6 +23,7 @@ from app.services.google_service import PendingAuth
 from app.services.provider_factory import make_provider_factory
 from app.services.sync_service import SyncService
 from app.services.theme_service import ThemeService
+from app.services.traffic_service import TrafficService
 
 log = logging.getLogger("familienplaner")
 
@@ -45,6 +46,7 @@ def create_app(
         yield
         if scheduler:
             scheduler.shutdown(wait=False)
+        await app.state.traffic.aclose()
 
     app = FastAPI(title="Familienplaner", version=__version__, lifespan=lifespan)
 
@@ -62,6 +64,7 @@ def create_app(
     app.state.google_pending = PendingAuth()
     app.state.activities = ActivityService(app.state.engine, cfg, app.state.secrets, GeoService(),
                                            app.state.bus, http_transport=http_transport)
+    app.state.traffic = TrafficService(cfg, app.state.secrets, app.state.activities.geo, http_transport=http_transport)
     with Session(app.state.engine) as session:
         app.state.activities.import_config_sources(session)
     app.state.login_throttle = LoginThrottle()
@@ -70,7 +73,7 @@ def create_app(
     async def _domain_error(_request: Request, exc: DomainError):
         return JSONResponse(status_code=exc.status_code, content={"detail": str(exc)})
 
-    for module in (system, auth, calendar, members, accounts, activities, settings, display):
+    for module in (system, auth, calendar, members, accounts, activities, settings, display, traffic, geo):
         app.include_router(module.router)
 
     dist = cfg.resolve_frontend_dist()

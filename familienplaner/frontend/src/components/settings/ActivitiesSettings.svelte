@@ -1,4 +1,5 @@
 <script lang="ts">
+  import AddressInput from '../AddressInput.svelte';
   import { api, ApiError } from '../../lib/api';
   import { app } from '../../lib/app.svelte';
   import type { ActivitySourceInfo, ActivitySourceType } from '../../lib/types';
@@ -129,7 +130,7 @@
 
 <form class="row home" onsubmit={saveHome}>
   <label for="home">Wohnort</label>
-  <input id="home" type="text" bind:value={homeAddress} placeholder="z. B. Musterstraße 1, 80331 München" maxlength="200" />
+  <AddressInput id="home" bind:value={homeAddress} placeholder="z. B. Musterstraße 1, 80331 München" />
   <button type="submit" class="btn primary" disabled={busy || homeAddress.trim().length < 3}>Ort suchen & speichern</button>
 </form>
 {#if app.settings?.home.lat != null}
@@ -217,7 +218,7 @@
 <style>
   h3 { margin: 20px 0 8px; font-size: 1rem; }
   .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 8px 0; }
-  .home input { flex: 1; min-width: 240px; }
+  .home :global(.ac) { flex: 1; min-width: 240px; }
   .label, label { color: var(--color-text-muted); }
   .list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
   li {

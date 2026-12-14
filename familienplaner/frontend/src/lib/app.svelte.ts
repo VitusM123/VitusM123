@@ -7,7 +7,7 @@ import type {
 } from './types';
 import { connectEvents } from './ws';
 
-const VIEWS: ViewId[] = ['month', 'week', 'family', 'activities', 'settings', 'eink'];
+const VIEWS: ViewId[] = ['month', 'week', 'family', 'apps', 'activities', 'traffic', 'settings', 'eink'];
 
 function viewFromHash(fallback: ViewId): ViewId {
   const name = window.location.hash.replace(/^#\/?/, '').split('?')[0] as ViewId;
@@ -31,6 +31,8 @@ class AppState {
   eventsVersion = $state(0);
   /** Wird bei jedem activities.changed erhöht (neue Veranstaltungen abgerufen). */
   activitiesVersion = $state(0);
+  /** Wird bei jedem traffic.changed erhöht (gespeicherte Strecken geändert). */
+  trafficVersion = $state(0);
   error = $state<string | null>(null);
   /** Aktueller Tag/Minute (für „Heute“-Markierung und Jetzt-Linie), minütlich aktualisiert. */
   now = $state(new Date());
@@ -111,6 +113,9 @@ class AppState {
         break;
       case 'activities.changed':
         this.activitiesVersion++;
+        break;
+      case 'traffic.changed':
+        this.trafficVersion++;
         break;
       case 'sync.status':
         this.sync = event.payload as unknown as SyncStatus;

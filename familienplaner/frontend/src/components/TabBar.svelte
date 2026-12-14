@@ -1,19 +1,20 @@
 <script lang="ts">
   import { app } from '../lib/app.svelte';
+  import { APPS } from '../lib/apps';
   import type { ViewId } from '../lib/types';
 
   const tabs: { id: ViewId; label: string; icon: string }[] = [
     { id: 'month', label: 'Monat', icon: '▦' },
     { id: 'week', label: 'Woche', icon: '▤' },
     { id: 'family', label: 'Familie', icon: '☷' },
-    { id: 'activities', label: 'Aktivitäten', icon: '✦' },
+    { id: 'apps', label: 'Apps', icon: '⊞' },
     { id: 'settings', label: 'Einstellungen', icon: '⚙' },
   ];
 </script>
 
 <nav>
   {#each tabs as tab (tab.id)}
-    <button class:active={app.view === tab.id} onclick={() => app.navigate(tab.id)} aria-label={tab.label}>
+    <button class:active={app.view === tab.id || (tab.id === 'apps' && APPS.some((a) => a.id === app.view))} onclick={() => app.navigate(tab.id)} aria-label={tab.label}>
       <span class="icon" aria-hidden="true">{tab.icon}</span>
       <span class="label">{tab.label}</span>
     </button>

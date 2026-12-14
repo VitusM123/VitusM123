@@ -350,3 +350,65 @@ class AddToCalendar(BaseModel):
 
 class GeocodeIn(BaseModel):
     address: str = Field(min_length=3, max_length=200)
+
+
+# --- Verkehr / Strecken ---------------------------------------------------------------------
+
+class RouteRequest(BaseModel):
+    origin: str | None = Field(default=None, max_length=200)   # leer = Wohnort
+    destination: str = Field(min_length=3, max_length=200)
+
+
+class TrafficSectionOut(BaseModel):
+    start: int
+    end: int
+    magnitude: int
+    delay_s: int
+    category: str
+    speed_kmh: float | None = None
+
+
+class RouteOptionOut(BaseModel):
+    distance_m: int
+    duration_s: int
+    no_traffic_duration_s: int | None = None
+    delay_s: int | None = None
+    summary: str | None = None
+    points: list[tuple[float, float]]
+    traffic: list[TrafficSectionOut]
+
+
+class RouteOut(BaseModel):
+    origin: SearchCenter
+    destination: SearchCenter
+    provider: Literal["tomtom", "osrm"]
+    live_traffic: bool
+    fetched_at: datetime
+    routes: list[RouteOptionOut]
+
+
+class SavedRouteIn(BaseModel):
+    name: str = Field(min_length=1, max_length=40)
+    icon: str | None = Field(default=None, max_length=8)
+    origin: str | None = Field(default=None, max_length=200)   # leer = Wohnort
+    destination: str = Field(min_length=3, max_length=200)
+
+
+class SavedRoute(SavedRouteIn):
+    id: str
+
+
+class TrafficConfig(BaseModel):
+    provider: Literal["tomtom", "osrm"]
+    key_source: Literal["config", "settings"] | None = None
+
+
+class TrafficConfigIn(BaseModel):
+    api_key: str = Field(default="", max_length=200)   # leer = Schlüssel entfernen
+
+
+class AddressSuggestion(BaseModel):
+    label: str
+    lat: float
+    lon: float
+    kind: Literal["address", "place", "poi"]

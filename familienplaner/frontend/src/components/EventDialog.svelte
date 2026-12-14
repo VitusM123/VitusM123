@@ -1,4 +1,5 @@
 <script lang="ts">
+  import AddressInput from './AddressInput.svelte';
   import { untrack } from 'svelte';
   import { api, ApiError } from '../lib/api';
   import { app } from '../lib/app.svelte';
@@ -309,7 +310,7 @@
           </div>
         {/if}
 
-        <input type="text" placeholder="Ort" bind:value={location} disabled={readOnly} maxlength="500" />
+        <AddressInput placeholder="Ort" bind:value={location} disabled={readOnly} maxlength={500} />
         <textarea placeholder="Notiz" bind:value={description} disabled={readOnly} rows="2"></textarea>
 
         {#if error}<p class="error" role="alert">{error}</p>{/if}

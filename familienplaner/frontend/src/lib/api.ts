@@ -1,8 +1,8 @@
 // Typisierter REST-Client für das Backend.
 import type {
   AccountInfo, GoogleConfig, ActivitySearch, ActivitySearchResult, ActivitySourceInfo, ActivitySourceType,
-  AuthStatus, CalendarInfo, DisplayState, EventInput, EventOccurrence, FamilyMember, FamilyTable,
-  ServerInfo, SyncStatus, Theme, UserSettings,
+  AddressSuggestion, AuthStatus, CalendarInfo, DisplayState, EventInput, EventOccurrence, FamilyMember, FamilyTable,
+  RouteResult, SavedRoute, SavedRouteInput, ServerInfo, SyncStatus, Theme, TrafficConfig, UserSettings,
 } from './types';
 
 export class ApiError extends Error {
@@ -108,6 +108,19 @@ export const api = {
       'POST', '/api/activities/sources/test', data),
   refreshActivities: () =>
     request<{ source_id: number; name: string; count: number; error: string | null }[]>('POST', '/api/activities/refresh'),
+
+  // Adressvorschläge beim Tippen
+  suggest: (q: string, limit = 6) => request<AddressSuggestion[]>('GET', '/api/geo/suggest', undefined, { q, limit }),
+
+  // Verkehr
+  route: (destination: string, origin?: string | null) =>
+    request<RouteResult>('POST', '/api/traffic/route', { origin: origin || null, destination }),
+  trafficConfig: () => request<TrafficConfig>('GET', '/api/traffic/config'),
+  setTrafficKey: (api_key: string) => request<TrafficConfig>('PUT', '/api/traffic/config', { api_key }),
+  savedRoutes: () => request<SavedRoute[]>('GET', '/api/traffic/routes'),
+  createRoute: (data: SavedRouteInput) => request<SavedRoute>('POST', '/api/traffic/routes', data),
+  updateRoute: (id: string, data: SavedRouteInput) => request<SavedRoute>('PUT', `/api/traffic/routes/${id}`, data),
+  deleteRoute: (id: string) => request<void>('DELETE', `/api/traffic/routes/${id}`),
 
   // Admin-PIN
   authStatus: () => request<AuthStatus>('GET', '/api/auth/status'),

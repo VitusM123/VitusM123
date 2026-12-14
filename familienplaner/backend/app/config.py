@@ -108,6 +108,12 @@ class ActivitySettings(BaseModel):
     sources: list[dict[str, Any]] = Field(default_factory=list)
 
 
+class TrafficSettings(BaseModel):
+    # Kostenloser Schlüssel von https://developer.tomtom.com – ohne Schlüssel: Strecke ohne Verkehrslage (OSRM)
+    tomtom_api_key: str = ""
+    cache_seconds: int = 120
+
+
 class _YamlSource(PydanticBaseSettingsSource):
     """Liest die YAML-Konfigurationsdatei (falls vorhanden)."""
 
@@ -135,6 +141,7 @@ class Settings(BaseSettings):
     sync: SyncSettings = SyncSettings()
     google: GoogleSettings = GoogleSettings()
     activities: ActivitySettings = ActivitySettings()
+    traffic: TrafficSettings = TrafficSettings()
 
     @classmethod
     def settings_customise_sources(

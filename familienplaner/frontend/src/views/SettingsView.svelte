@@ -5,6 +5,7 @@
   import CalendarsSettings from '../components/settings/CalendarsSettings.svelte';
   import GeneralSettings from '../components/settings/GeneralSettings.svelte';
   import MembersSettings from '../components/settings/MembersSettings.svelte';
+  import TrafficSettings from '../components/settings/TrafficSettings.svelte';
   import ThemePicker from '../components/ThemePicker.svelte';
   import { api, ApiError } from '../lib/api';
   import { app } from '../lib/app.svelte';
@@ -89,6 +90,9 @@
 
     <h2>Wohnort & Freizeitaktivitäten</h2>
     <ActivitiesSettings />
+
+    <h2>Verkehr</h2>
+    <TrafficSettings />
 
     <h2>Allgemein</h2>
     <GeneralSettings />

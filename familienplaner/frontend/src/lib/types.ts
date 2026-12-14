@@ -1,6 +1,6 @@
 // Spiegel der Backend-Schemas (app/schemas.py). Feldnamen wie in der API (snake_case).
 
-export type ViewId = 'month' | 'week' | 'family' | 'activities' | 'settings' | 'eink';
+export type ViewId = 'month' | 'week' | 'family' | 'apps' | 'activities' | 'traffic' | 'settings' | 'eink';
 export type CalendarViewName = 'month' | 'week' | 'family';
 
 export interface FamilyMember {
@@ -201,9 +201,62 @@ export interface ServerInfo {
 
 export type ServerEventType =
   | 'events.changed' | 'calendars.changed' | 'members.changed' | 'sync.status'
-  | 'theme.changed' | 'settings.changed' | 'display.changed' | 'activities.changed';
+  | 'theme.changed' | 'settings.changed' | 'display.changed' | 'activities.changed' | 'traffic.changed';
 
 export interface ServerEvent {
   type: ServerEventType;
   payload: Record<string, unknown>;
+}
+
+// --- Verkehr ---------------------------------------------------------------------------------
+
+export interface GeoLabel { lat: number; lon: number; label: string }
+
+export interface AddressSuggestion {
+  label: string;
+  lat: number;
+  lon: number;
+  kind: 'address' | 'place' | 'poi';
+}
+
+export interface TrafficSection {
+  start: number;            // Index in RouteOption.points
+  end: number;
+  magnitude: number;        // 0 unbekannt, 1 leicht, 2 mittel, 3 stark, 4 gesperrt
+  delay_s: number;
+  category: 'jam' | 'roadworks' | 'closure' | 'other';
+  speed_kmh: number | null;
+}
+
+export interface RouteOption {
+  distance_m: number;
+  duration_s: number;
+  no_traffic_duration_s: number | null;
+  delay_s: number | null;   // null = keine Verkehrsdaten
+  summary: string | null;
+  points: [number, number][];   // [lat, lon]
+  traffic: TrafficSection[];
+}
+
+export interface RouteResult {
+  origin: GeoLabel;
+  destination: GeoLabel;
+  provider: 'tomtom' | 'osrm';
+  live_traffic: boolean;
+  fetched_at: string;
+  routes: RouteOption[];
+}
+
+export interface SavedRouteInput {
+  name: string;
+  icon: string | null;
+  origin: string | null;    // null = Wohnort
+  destination: string;
+}
+
+export interface SavedRoute extends SavedRouteInput { id: string }
+
+export interface TrafficConfig {
+  provider: 'tomtom' | 'osrm';
+  key_source: 'config' | 'settings' | null;
 }

@@ -72,3 +72,10 @@ activities:
   # - type: ticketmaster
   #   name: Ticketmaster
   #   api_key: "…"              # wird in der Datenbank verschlüsselt gespeichert
+
+traffic:
+  # Verkehrs-App: ohne Schlüssel Strecke und übliche Fahrzeit (OpenStreetMap/OSRM), mit kostenlosem
+  # TomTom-Schlüssel (developer.tomtom.com) zusätzlich aktuelle Verkehrslage. Auch in der Weboberfläche
+  # unter Einstellungen → Verkehr eintragbar (dort verschlüsselt gespeichert).
+  tomtom_api_key: ""
+  cache_seconds: 120   # Ergebnisse so lange zwischenspeichern (schont das Tageskontingent)

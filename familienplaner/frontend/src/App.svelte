@@ -12,10 +12,12 @@
   import { app } from './lib/app.svelte';
   import { editor } from './lib/editor.svelte';
   import ActivitiesView from './views/ActivitiesView.svelte';
+  import AppsView from './views/AppsView.svelte';
   import EInkView from './views/EInkView.svelte';
   import FamilyTableView from './views/FamilyTableView.svelte';
   import MonthView from './views/MonthView.svelte';
   import SettingsView from './views/SettingsView.svelte';
+  import TrafficView from './views/TrafficView.svelte';
   import WeekView from './views/WeekView.svelte';
 
   const IDLE_MS = 5 * 60_000;   // Wanddisplay: nach 5 min ohne Bedienung zurück zu „Heute“
@@ -61,8 +63,12 @@
         <WeekView />
       {:else if app.view === 'family'}
         <FamilyTableView />
+      {:else if app.view === 'apps'}
+        <AppsView />
       {:else if app.view === 'activities'}
         <ActivitiesView />
+      {:else if app.view === 'traffic'}
+        <TrafficView />
       {:else if app.view === 'settings'}
         <SettingsView />
       {/if}
